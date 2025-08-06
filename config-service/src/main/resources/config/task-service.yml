@@ -1,0 +1,42 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://ep-bitter-surf-ac0qxalv-pooler.sa-east-1.aws.neon.tech/tasksdb?sslmode=require&channelBinding=require
+    username: neondb_owner
+    password: npg_t3odLfrH2vyX
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 30000
+      connection-timeout: 30000
+      max-lifetime: 600000
+      pool-name: HikariCP
+  jpa:
+    hibernate:
+      ddl-auto: update
+      properties:
+        hibernate:
+          format_sql: true
+    show-sql: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+  rabbitmq:
+    addresses: amqps://wuseupdl:HmBiJbkFncct_1Z3b3R7LQIodI246_DY@jaragua.lmq.cloudamqp.com/wuseupdl
+
+broker:
+  queue:
+    task:
+      exchange:
+        name: tasks
+      created:
+        routing-key: tasks.v1.task-created
+
+server:
+  port: 8082
+
+feign:
+  client:
+    config:
+      default:
+        connect-timeout: 5000
+        read-timeout: 5000

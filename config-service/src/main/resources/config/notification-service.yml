@@ -1,0 +1,35 @@
+spring:
+  mail:
+    host: sandbox.smtp.mailtrap.io
+    port: 2525
+    username: 72b822174599df
+    password: d3b55f57ec9bbb
+    properties:
+      mail:
+        smtp:
+            trust: "*"
+        auth: true
+        starttls:
+            enable: true
+        connectiontimeout: 5000
+        timeout: 3000
+        writetimeout: 5000
+  rabbitmq:
+    addresses: amqps://wuseupdl:HmBiJbkFncct_1Z3b3R7LQIodI246_DY@jaragua.lmq.cloudamqp.com/wuseupdl
+
+server:
+    port: 8083
+
+logging:
+  level:
+    com.sonnesen.taskmanager.notifications: DEBUG
+
+notification:
+  email:
+    sender: contact@taskmanager.com
+
+broker:
+  queue:
+    task:
+      created:
+        name: tasks.v1.task-created
